@@ -17,7 +17,7 @@ from strands.hooks import BeforeToolCallEvent
 from strands.interventions import Deny, InterventionHandler, OnError, Proceed
 from strands.types.tools import AgentTool
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "PusharyApprovals",
     "pushary_tool",

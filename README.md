@@ -120,7 +120,7 @@ Included call minutes:
 | Partner Growth | 300 for calls to your customers |
 | Partner Scale | 1,000 for calls to your customers |
 
-For your customers, you also turn calls on in the dashboard under Calls, with a verified brand name. A call rings after the delay set there, 120 seconds by default, and needs at least 80 seconds of open question after that, so raise `timeout_seconds` when you want a call to be possible:
+For your customers, you also turn calls on in the dashboard under Calls, with a verified brand name, and use a full-access key: a key bound to one customer never places a call. A call rings after the delay set there, 120 seconds by default. Outside the customer's calling hours (8 to 21 by default) it waits for the next window if the decision is still open then, and past their daily call limit it does not ring. With about 20 seconds of ringing and up to 3 minutes of talk, raise `timeout_seconds` to 360 or more when you want a call to be possible:
 
 ```python
 PusharyApprovals(tools=["issue_refund"], external_id=customer.id, timeout_seconds=600)
