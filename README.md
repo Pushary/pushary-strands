@@ -23,7 +23,7 @@ Requires Python 3.10+, Strands Agents 1.44 or later below 2, and the public Push
 
 ## Ask your customers before a tool runs
 
-For a product whose agent acts for its own customers. Needs the Pushary Partner plan.
+For a product whose agent acts for its own customers. Needs the [Pushary Partner plan](https://pushary.com/partners?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-strands&utm_content=readme), from $99 a month. [Connect your first customer](https://pushary.com/sign-up?from=agent&plan=partner&utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-strands&utm_content=partner-start).
 
 ```python
 from strands import Agent, tool
@@ -107,7 +107,7 @@ The agent gets `ask_user`, `wait_for_answer` and the other Pushary tools, and th
 
 ## Phone calls
 
-A call is opt-in for each person: they turn calls on and confirm their phone number. Calls ring numbers in Germany, Austria, Switzerland, the United Kingdom, the Netherlands, France, the United States and Canada. They are off in strict data mode and are not part of the student plan.
+A call is opt-in for each person: they turn calls on and confirm their phone number. Calls ring numbers in Germany, Austria, Switzerland, the United Kingdom, the Netherlands, France, the United States and Canada. They are off in strict data mode and are not part of the student plan. On a Partner plan, calls to your users start after the trial.
 
 Included call minutes:
 
