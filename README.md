@@ -75,6 +75,8 @@ agent("Refund order_123", invocation_state={"customer_id": customer.id})
 
 The Pushary SDK is synchronous, so each wait runs on a worker thread and the Strands event loop keeps running. Tools that need no approval are not slowed down.
 
+Every call gets its own question, even when the model repeats a tool call id from an earlier conversation, as Kimi does with ids like `functions.issue_refund:0`. A call that a hook retries, or that Strands resumes after an interrupt, keeps its answer. If you copy a saved session while a call waits and resume both copies, one answer counts for both. On Strands 1.44 to 1.46 a resumed call asks again.
+
 ## Let the model ask a question
 
 `pushary_tool` gives the model an `ask_human` tool for a yes or no, a choice, or a written answer.

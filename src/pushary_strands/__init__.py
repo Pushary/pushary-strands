@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Callable, Collection, Mapping
 from typing import Any, Literal, Optional, Union
+from uuid import uuid4
 
 from pushary.adapters import (
     DENIED_UNANSWERED,
@@ -17,7 +18,7 @@ from strands.hooks import BeforeToolCallEvent
 from strands.interventions import Deny, InterventionHandler, OnError, Proceed
 from strands.types.tools import AgentTool
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = [
     "PusharyApprovals",
     "pushary_tool",
@@ -77,6 +78,13 @@ def _gated_tool_name(event: BeforeToolCallEvent, protected: frozenset[str]) -> s
     return requested if requested in protected else None
 
 
+def _requesting_turn(event: BeforeToolCallEvent) -> str:
+    messages = event.agent.messages
+    tracking_id = messages[-1].get("tracking_id") if messages else None
+    cycle_id = event.invocation_state.get("event_loop_cycle_id") or uuid4()
+    return tracking_id or f"{id(event.agent)}:{cycle_id}"
+
+
 def _verdict(decision: ApprovalDecision) -> Proceed | Deny:
     if decision.approved:
         return Proceed(reason=APPROVED_IN_PUSHARY)
@@ -134,7 +142,7 @@ class PusharyApprovals(InterventionHandler):
         ask = ApprovalAsk(
             tool_name=tool_name,
             call_id=event.tool_use["toolUseId"],
-            session_id=event.agent.agent_id,
+            session_id=_requesting_turn(event),
             question=self._question(tool_name, tool_input),
             external_id=_resolve_external_id(self._external_id, event.invocation_state),
             input=tool_input,
