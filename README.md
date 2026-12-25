@@ -122,6 +122,8 @@ Included call minutes:
 | Partner Growth | 300 for calls to your customers |
 | Partner Scale | 1,000 for calls to your customers |
 
+Do not count on a call for a question from your own Strands agent. Pushary rings you about a question only for agents it can identify by name, such as Claude Code, and Strands is not one of them yet. The question waits on your phone. With calls on, you can also [call Pushary](https://pushary.com/docs/agents/phone-calls?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-strands&utm_content=readme#when-you-call-pushary) yourself and hear what is waiting.
+
 For your customers, you also turn calls on in the dashboard under Calls, with a verified brand name, and use a full-access key: a key bound to one customer never places a call. A call rings after the delay set there, 120 seconds by default. Outside the customer's calling hours (8 to 21 by default) it waits for the next window if the decision is still open then, and past their daily call limit it does not ring. With about 20 seconds of ringing and up to 3 minutes of talk, raise `timeout_seconds` to 360 or more when you want a call to be possible:
 
 ```python
@@ -145,8 +147,6 @@ decision.get("phoneCall")            # {"status": "planned", "ringsAt": "..."}
 decision.get("phoneCallNotPlanned")  # or {"reason": "no_confirmed_number"}, for example
 ```
 
-Through the MCP server, the `ask_user` reply carries `phoneCall` when a call is planned.
-
 ## Run without a model or phone
 
 ```sh
@@ -157,6 +157,8 @@ python -m mypy
 ```
 
 The example and tests run a real Strands agent with a scripted model and an in-memory Pushary transport. They check approve, deny, timeout, unreadable answers and unprotected tools. They do not test live push delivery or a real call.
+
+To run `PusharyApprovals` or `pushary_tool` against the Pushary API without a phone, set `PUSHARY_API_KEY` to a [sandbox key](https://pushary.com/docs/agents/embed-testing?utm_source=github&utm_medium=oss-adapter&utm_campaign=pushary-strands&utm_content=guide#api-sandbox). Any plan or trial can make one. A simulator answers right away, with yes or the first option, and nobody gets a notification. Leave out the `connect` call: a sandbox key can't connect a customer.
 
 ## Links
 
